@@ -32,7 +32,7 @@ export default function ShopPage() {
       const res = await api.get('/shop');
       setItems(res.data);
     } catch (err) {
-      toast.error('ショップの取得に失敗しました');
+      toast.error('Failed to load shop');
     } finally {
       setLoading(false);
     }
@@ -44,10 +44,10 @@ export default function ShopPage() {
 
     try {
       const res = await api.post('/shop/purchase', { item_id: item.id });
-      toast.success(`${item.name} を購入しました！`, { icon: item.icon, duration: 3000 });
+      toast.success(`Purchased ${item.name}!`, { icon: item.icon, duration: 3000 });
       refreshUser();
     } catch (err) {
-      toast.error(err.response?.data?.error || '購入に失敗しました');
+      toast.error(err.response?.data?.error || 'Purchase failed');
     } finally {
       setPurchasing(null);
     }
@@ -70,7 +70,7 @@ export default function ShopPage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-3xl font-black gradient-text-gold">ショップ</h1>
+        <h1 className="text-3xl font-black gradient-text-gold">Shop</h1>
         <p className="text-gray-400 text-sm">Gem Shop</p>
       </div>
 
@@ -98,7 +98,7 @@ export default function ShopPage() {
       {featuredItems.length > 0 && (
         <div>
           <h2 className="text-sm font-bold text-gray-300 mb-3 flex items-center gap-2">
-            <span>🔥</span> 注目アイテム
+            <span>🔥</span> Featured Items
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {featuredItems.map(item => (
@@ -135,7 +135,7 @@ export default function ShopPage() {
       {/* Tickets */}
       <div>
         <h2 className="text-sm font-bold text-gray-300 mb-3 flex items-center gap-2">
-          <span>🎫</span> チケット
+          <span>🎫</span> Tickets
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {ticketItems.map(item => (
@@ -148,7 +148,7 @@ export default function ShopPage() {
       {passItems.length > 0 && (
         <div>
           <h2 className="text-sm font-bold text-gray-300 mb-3 flex items-center gap-2">
-            <span>👑</span> マンスリーパス
+            <span>👑</span> Monthly Pass
           </h2>
           <div className="space-y-3">
             {passItems.map(item => (
@@ -163,17 +163,17 @@ export default function ShopPage() {
         onClick={() => { setShowTx(!showTx); if (!showTx) fetchTransactions(); }}
         className="w-full py-3 rounded-xl border border-white/10 text-gray-400 text-sm hover:border-purple-600/40 hover:text-white transition-colors"
       >
-        📜 購入履歴を見る
+        📜 Purchase History
       </button>
 
       {showTx && (
         <div className="rounded-xl border border-white/10 bg-black/20 overflow-hidden">
           <div className="p-3 border-b border-white/10">
-            <h3 className="text-sm font-bold text-gray-300">取引履歴</h3>
+            <h3 className="text-sm font-bold text-gray-300">Transaction History</h3>
           </div>
           <div className="max-h-64 overflow-y-auto">
             {transactions.length === 0 ? (
-              <div className="p-4 text-center text-gray-500 text-sm">取引履歴がありません</div>
+              <div className="p-4 text-center text-gray-500 text-sm">No transactions yet</div>
             ) : transactions.map(tx => (
               <div key={tx.id} className="flex items-center gap-3 px-3 py-2 border-b border-white/5">
                 <div className={`text-xs font-bold px-2 py-0.5 rounded ${tx.amount > 0 ? 'text-green-400 bg-green-900/30' : 'text-red-400 bg-red-900/30'}`}>
@@ -184,7 +184,7 @@ export default function ShopPage() {
                   <div className="text-[10px] text-gray-500">{tx.currency}</div>
                 </div>
                 <div className="text-[10px] text-gray-500">
-                  {new Date(tx.timestamp).toLocaleDateString('ja-JP')}
+                  {new Date(tx.timestamp).toLocaleDateString('en-US')}
                 </div>
               </div>
             ))}
@@ -219,13 +219,13 @@ export default function ShopPage() {
                 <div className="text-3xl font-black text-yellow-400">${confirmItem.price_usd}</div>
                 {confirmItem.bonus_amount > 0 && (
                   <div className="text-xs text-green-400 mt-1">
-                    +{confirmItem.bonus_amount} ボーナス！
+                    +{confirmItem.bonus_amount} Bonus!
                   </div>
                 )}
               </div>
 
               <div className="text-xs text-center text-gray-500 mb-4">
-                ※ これはデモです。実際の課金は発生しません。
+                * This is a demo. No real charges will be made.
               </div>
 
               <div className="flex gap-3">
@@ -233,14 +233,14 @@ export default function ShopPage() {
                   onClick={() => setConfirmItem(null)}
                   className="flex-1 py-3 rounded-xl border border-gray-700 text-gray-400 font-bold hover:border-gray-500 transition-colors"
                 >
-                  キャンセル
+                  Cancel
                 </button>
                 <button
                   onClick={() => handlePurchase(confirmItem)}
                   className="flex-1 py-3 rounded-xl font-black text-white"
                   style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
                 >
-                  購入する！
+                  Purchase!
                 </button>
               </div>
             </motion.div>
@@ -268,7 +268,7 @@ function ShopItem({ item, onBuy, purchasing, featured, fullWidth }) {
       )}
       {item.is_featured && (
         <div className="absolute top-2 right-2 text-[9px] bg-yellow-600 text-white px-1.5 py-0.5 rounded-full font-bold">
-          人気
+          Popular
         </div>
       )}
 
@@ -276,7 +276,7 @@ function ShopItem({ item, onBuy, purchasing, featured, fullWidth }) {
         <div className="flex items-start gap-3">
           <div className="text-4xl flex-shrink-0">{item.icon}</div>
           <div className="flex-1 min-w-0">
-            <div className="font-black text-white text-sm">{item.name_jp}</div>
+            <div className="font-black text-white text-sm">{item.name}</div>
             <div className="text-xs text-gray-300">{item.name}</div>
             <div className="text-[10px] text-gray-400 mt-0.5 truncate">{item.description}</div>
           </div>
@@ -284,7 +284,7 @@ function ShopItem({ item, onBuy, purchasing, featured, fullWidth }) {
 
         {item.bonus_amount > 0 && (
           <div className="mt-2 text-xs text-green-400 bg-green-900/20 rounded px-2 py-1">
-            ✨ ボーナス +{item.bonus_amount}
+            ✨ Bonus +{item.bonus_amount}
           </div>
         )}
       </div>
@@ -297,7 +297,7 @@ function ShopItem({ item, onBuy, purchasing, featured, fullWidth }) {
           className="px-4 py-2 rounded-xl font-bold text-white text-sm transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
           style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}
         >
-          {purchasing ? '処理中...' : '購入'}
+          {purchasing ? 'Processing...' : 'Buy'}
         </button>
       </div>
     </motion.div>

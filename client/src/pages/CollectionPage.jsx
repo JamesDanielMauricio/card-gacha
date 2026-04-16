@@ -38,7 +38,7 @@ export default function CollectionPage() {
       setCards(res.data.cards);
       setSummary(res.data.summary);
     } catch (err) {
-      toast.error('コレクションの取得に失敗しました');
+      toast.error('Failed to load collection');
     } finally {
       setLoading(false);
     }
@@ -61,14 +61,14 @@ export default function CollectionPage() {
         c.id === cardId ? { ...c, is_favorite: c.is_favorite ? 0 : 1 } : c
       ));
     } catch (err) {
-      toast.error('お気に入りの更新に失敗しました');
+      toast.error('Failed to update favorite');
     }
   };
 
   const setAvatar = async (cardId) => {
     try {
       await api.post(`/collection/${cardId}/avatar`);
-      toast.success('アバターを変更しました！');
+      toast.success('Avatar updated!');
     } catch (err) {}
   };
 
@@ -83,15 +83,15 @@ export default function CollectionPage() {
     <div className="space-y-4">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-3xl font-black gradient-text-purple">コレクション</h1>
+        <h1 className="text-3xl font-black gradient-text-purple">Collection</h1>
         <p className="text-gray-400 text-sm">Card Collection</p>
       </div>
 
       {/* Mode toggle */}
       <div className="flex rounded-xl overflow-hidden border border-purple-800/40">
         {[
-          { key: 'owned', label: '所持カード', icon: '🃏' },
-          { key: 'all', label: '全カード', icon: '📚' },
+          { key: 'owned', label: 'Owned Cards', icon: '🃏' },
+          { key: 'all', label: 'All Cards', icon: '📚' },
         ].map(m => (
           <button
             key={m.key}
@@ -110,10 +110,10 @@ export default function CollectionPage() {
       {mode === 'owned' && (
         <div className="grid grid-cols-4 gap-2">
           {[
-            { label: '総数', value: totalCards, icon: '🃏' },
-            { label: '種類', value: cards.length, icon: '📚' },
-            { label: '戦力', value: totalPower.toLocaleString(), icon: '⚔' },
-            { label: 'UR数', value: summary.find(s => s.rarity === 'UR')?.unique_count || 0, icon: '⭐' },
+            { label: 'Total', value: totalCards, icon: '🃏' },
+            { label: 'Types', value: cards.length, icon: '📚' },
+            { label: 'Power', value: totalPower.toLocaleString(), icon: '⚔' },
+            { label: 'UR Count', value: summary.find(s => s.rarity === 'UR')?.unique_count || 0, icon: '⭐' },
           ].map(s => (
             <div key={s.label} className="bg-black/30 border border-white/10 rounded-xl p-2 text-center">
               <div className="text-lg">{s.icon}</div>
@@ -177,11 +177,11 @@ export default function CollectionPage() {
 
         {/* Sort */}
         <div className="flex gap-2 items-center text-xs">
-          <span className="text-gray-400">並び替え:</span>
+          <span className="text-gray-400">Sort:</span>
           {[
-            { key: 'power', label: '戦力' },
-            { key: 'rarity', label: 'レアリティ' },
-            { key: 'name', label: '名前' },
+            { key: 'power', label: 'Power' },
+            { key: 'rarity', label: 'Rarity' },
+            { key: 'name', label: 'Name' },
           ].map(s => (
             <button
               key={s.key}
@@ -204,7 +204,7 @@ export default function CollectionPage() {
       ) : displayedCards.length === 0 ? (
         <div className="text-center py-12 text-gray-500">
           <div className="text-5xl mb-3">🃏</div>
-          <p>{mode === 'owned' ? 'カードがありません。ガチャを引いてみましょう！' : 'カードが見つかりません'}</p>
+          <p>{mode === 'owned' ? 'No cards yet. Try pulling the Gacha!' : 'No cards found'}</p>
         </div>
       ) : (
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-3">
@@ -234,7 +234,7 @@ export default function CollectionPage() {
               {/* Not owned overlay */}
               {mode === 'all' && !card.owned && (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="bg-black/60 rounded-lg px-2 py-1 text-[9px] text-gray-400">未所持</div>
+                  <div className="bg-black/60 rounded-lg px-2 py-1 text-[9px] text-gray-400">Not Owned</div>
                 </div>
               )}
 

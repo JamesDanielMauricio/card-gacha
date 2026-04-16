@@ -3,13 +3,13 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useStore } from '../hooks/useStore';
 
 const navItems = [
-  { to: '/', label: 'ホーム', labelEn: 'Home', icon: '🏯' },
-  { to: '/gacha', label: 'ガチャ', labelEn: 'Gacha', icon: '🎰' },
-  { to: '/collection', label: 'コレクション', labelEn: 'Collection', icon: '🃏' },
-  { to: '/missions', label: 'ミッション', labelEn: 'Missions', icon: '📋' },
-  { to: '/leaderboard', label: 'ランキング', labelEn: 'Ranking', icon: '🏆' },
-  { to: '/shop', label: 'ショップ', labelEn: 'Shop', icon: '💎' },
-  { to: '/profile', label: 'プロフィール', labelEn: 'Profile', icon: '👤' },
+  { to: '/', label: 'Home', icon: '🏯' },
+  { to: '/gacha', label: 'Gacha', icon: '🎰' },
+  { to: '/collection', label: 'Collection', icon: '🃏' },
+  { to: '/missions', label: 'Missions', icon: '📋' },
+  { to: '/leaderboard', label: 'Ranking', icon: '🏆' },
+  { to: '/shop', label: 'Shop', icon: '💎' },
+  { to: '/profile', label: 'Profile', icon: '👤' },
 ];
 
 export default function Layout() {
@@ -30,7 +30,7 @@ export default function Layout() {
           <div className="flex items-center gap-3">
             <span className="text-2xl">🎴</span>
             <div>
-              <div className="text-lg font-black gradient-text-gold leading-none">一花ガチャ</div>
+              <div className="text-lg font-black gradient-text-gold leading-none">Ichica Gacha</div>
               <div className="text-xs text-purple-400">ICHICA GACHA</div>
             </div>
           </div>
@@ -58,7 +58,7 @@ export default function Layout() {
             onClick={handleLogout}
             className="text-xs text-gray-500 hover:text-red-400 transition-colors px-2 py-1 rounded border border-transparent hover:border-red-800/50"
           >
-            ログアウト
+            Logout
           </button>
         </div>
       </header>
@@ -84,8 +84,7 @@ export default function Layout() {
                 }
               >
                 <span className="text-xl leading-none">{item.icon}</span>
-                <span className="text-[9px] leading-none font-medium hidden sm:block">{item.label}</span>
-                <span className="text-[9px] leading-none font-medium sm:hidden">{item.labelEn}</span>
+                <span className="text-[9px] leading-none font-medium">{item.label}</span>
               </NavLink>
             ))}
           </div>

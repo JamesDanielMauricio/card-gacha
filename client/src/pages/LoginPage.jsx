@@ -18,17 +18,17 @@ export default function LoginPage() {
     try {
       if (mode === 'login') {
         const data = await login(form.username, form.password);
-        toast.success(`ようこそ、${data.user.display_name}！`, { icon: '🎴' });
+        toast.success(`Welcome, ${data.user.display_name}!`, { icon: '🎴' });
         if (data.loginReward) {
-          toast(`ログインボーナス: ${data.loginReward.description}!`, { icon: '🎁', duration: 4000 });
+          toast(`Login Bonus: ${data.loginReward.description}!`, { icon: '🎁', duration: 4000 });
         }
       } else {
         await register(form);
-        toast.success('アカウント作成完了！3000 Gems & 1000 Crystals ゲット！', { icon: '🎉', duration: 5000 });
+        toast.success('Account created! Got 3000 Gems & 1000 Crystals!', { icon: '🎉', duration: 5000 });
       }
       navigate('/');
     } catch (err) {
-      toast.error(err.response?.data?.error || 'エラーが発生しました');
+      toast.error(err.response?.data?.error || 'An error occurred');
     } finally {
       setLoading(false);
     }
@@ -79,9 +79,9 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="text-6xl mb-3">🎴</div>
-          <h1 className="text-4xl font-black gradient-text-gold mb-1">一花ガチャ</h1>
+          <h1 className="text-4xl font-black gradient-text-gold mb-1">Ichica Gacha</h1>
           <p className="text-purple-300 text-lg tracking-widest">ICHICA GACHA</p>
-          <p className="text-gray-500 text-sm mt-2">〜コレクション & バトルカードゲーム〜</p>
+          <p className="text-gray-500 text-sm mt-2">~ Collection & Battle Card Game ~</p>
         </div>
 
         {/* Card */}
@@ -98,7 +98,7 @@ export default function LoginPage() {
                     : 'text-gray-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                {m === 'login' ? 'ログイン' : '新規登録'}
+                {m === 'login' ? 'Login' : 'Register'}
               </button>
             ))}
           </div>
@@ -107,23 +107,23 @@ export default function LoginPage() {
             {mode === 'register' && (
               <>
                 <div>
-                  <label className="text-xs text-gray-400 mb-1 block">表示名 (Display Name)</label>
+                  <label className="text-xs text-gray-400 mb-1 block">Display Name</label>
                   <input
                     type="text"
                     value={form.display_name}
                     onChange={e => setForm({ ...form, display_name: e.target.value })}
-                    placeholder="勇者タロウ"
+                    placeholder="Hero Name"
                     required
                     className="w-full bg-black/30 border border-purple-800/40 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="text-xs text-gray-400 mb-1 block">メールアドレス (Email)</label>
+                  <label className="text-xs text-gray-400 mb-1 block">Email</label>
                   <input
                     type="email"
                     value={form.email}
                     onChange={e => setForm({ ...form, email: e.target.value })}
-                    placeholder="example@ichica.jp"
+                    placeholder="your@email.com"
                     required
                     className="w-full bg-black/30 border border-purple-800/40 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-purple-500 transition-colors"
                   />
@@ -132,7 +132,7 @@ export default function LoginPage() {
             )}
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">ユーザー名 (Username)</label>
+              <label className="text-xs text-gray-400 mb-1 block">Username</label>
               <input
                 type="text"
                 value={form.username}
@@ -144,7 +144,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="text-xs text-gray-400 mb-1 block">パスワード (Password)</label>
+              <label className="text-xs text-gray-400 mb-1 block">Password</label>
               <input
                 type="password"
                 value={form.password}
@@ -167,16 +167,16 @@ export default function LoginPage() {
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
                   <span className="spinner w-5 h-5" style={{ borderWidth: '2px' }} />
-                  処理中...
+                  Processing...
                 </span>
-              ) : mode === 'login' ? 'ログイン' : '登録して始める！'}
+              ) : mode === 'login' ? 'Login' : 'Register & Start!'}
             </button>
           </form>
 
           {mode === 'register' && (
             <div className="mt-4 p-3 bg-purple-900/20 rounded-xl border border-purple-800/30">
               <p className="text-xs text-purple-300 text-center">
-                🎁 新規登録特典: <span className="font-bold text-yellow-400">3,000 💎 Gems</span> + <span className="font-bold text-purple-400">1,000 🔮 Crystals</span> プレゼント！
+                🎁 New Player Bonus: <span className="font-bold text-yellow-400">3,000 💎 Gems</span> + <span className="font-bold text-purple-400">1,000 🔮 Crystals</span>!
               </p>
             </div>
           )}
@@ -185,9 +185,9 @@ export default function LoginPage() {
         {/* Features preview */}
         <div className="mt-6 grid grid-cols-3 gap-3">
           {[
-            { icon: '🎰', label: 'ガチャシステム', sub: 'Gacha' },
-            { icon: '🏆', label: 'ランキング', sub: 'Ranking' },
-            { icon: '🃏', label: 'コレクション', sub: 'Collection' },
+            { icon: '🎰', label: 'Gacha System', sub: 'Summon Cards' },
+            { icon: '🏆', label: 'Ranking', sub: 'Leaderboard' },
+            { icon: '🃏', label: 'Collection', sub: 'Collect Cards' },
           ].map(f => (
             <div key={f.label} className="bg-white/5 border border-white/10 rounded-xl p-3 text-center">
               <div className="text-2xl mb-1">{f.icon}</div>

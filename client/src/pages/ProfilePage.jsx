@@ -29,11 +29,11 @@ export default function ProfilePage() {
     if (!newName.trim()) return;
     try {
       await api.put('/user/profile', { display_name: newName });
-      toast.success('表示名を変更しました！');
+      toast.success('Display name updated!');
       refreshUser();
       setEditingName(false);
     } catch (err) {
-      toast.error(err.response?.data?.error || 'エラーが発生しました');
+      toast.error(err.response?.data?.error || 'An error occurred');
     }
   };
 
@@ -58,7 +58,7 @@ export default function ProfilePage() {
     <div className="space-y-4 max-w-lg mx-auto">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-3xl font-black text-white">プロフィール</h1>
+        <h1 className="text-3xl font-black text-white">Profile</h1>
         <p className="text-gray-400 text-sm">Profile</p>
       </div>
 
@@ -136,12 +136,12 @@ export default function ProfilePage() {
       {/* Stats grid */}
       <div className="grid grid-cols-2 gap-3">
         {[
-          { label: '総戦力', value: (user?.collection_power || 0).toLocaleString(), icon: '⚔', color: 'border-red-700/30' },
-          { label: '総引き数', value: (user?.total_pulls || 0).toLocaleString(), icon: '🎰', color: 'border-purple-700/30' },
-          { label: 'ユニークカード', value: profile?.user?.unique_cards || 0, icon: '🃏', color: 'border-blue-700/30' },
-          { label: 'ログイン日数', value: (user?.total_login_days || 0) + '日', icon: '📅', color: 'border-green-700/30' },
-          { label: '連続ログイン', value: (user?.login_streak || 0) + '日', icon: '🔥', color: 'border-orange-700/30' },
-          { label: 'アチーブメント', value: profile?.achievements?.length || 0, icon: '🏆', color: 'border-yellow-700/30' },
+          { label: 'Total Power', value: (user?.collection_power || 0).toLocaleString(), icon: '⚔', color: 'border-red-700/30' },
+          { label: 'Total Pulls', value: (user?.total_pulls || 0).toLocaleString(), icon: '🎰', color: 'border-purple-700/30' },
+          { label: 'Unique Cards', value: profile?.user?.unique_cards || 0, icon: '🃏', color: 'border-blue-700/30' },
+          { label: 'Login Days', value: (user?.total_login_days || 0) + ' days', icon: '📅', color: 'border-green-700/30' },
+          { label: 'Login Streak', value: (user?.login_streak || 0) + ' days', icon: '🔥', color: 'border-orange-700/30' },
+          { label: 'Achievements', value: profile?.achievements?.length || 0, icon: '🏆', color: 'border-yellow-700/30' },
         ].map(s => (
           <div key={s.label} className={`rounded-xl bg-black/30 border ${s.color} p-3 flex items-center gap-3`}>
             <span className="text-2xl">{s.icon}</span>
@@ -156,7 +156,7 @@ export default function ProfilePage() {
       {/* Rarity breakdown */}
       {profile?.rarity_breakdown.length > 0 && (
         <div className="rounded-2xl border border-white/10 p-4 bg-black/20">
-          <h3 className="text-sm font-bold text-gray-300 mb-3">レアリティ内訳</h3>
+          <h3 className="text-sm font-bold text-gray-300 mb-3">Rarity Breakdown</h3>
           <div className="flex gap-2">
             {['UR', 'SSR', 'SR', 'R', 'N'].map(rarity => {
               const rb = profile.rarity_breakdown.find(r => r.rarity === rarity);
@@ -174,7 +174,7 @@ export default function ProfilePage() {
       {/* Top cards */}
       {profile?.top_cards.length > 0 && (
         <div className="rounded-2xl border border-white/10 p-4 bg-black/20">
-          <h3 className="text-sm font-bold text-gray-300 mb-3">最強カード TOP6</h3>
+          <h3 className="text-sm font-bold text-gray-300 mb-3">Top 6 Cards</h3>
           <div className="grid grid-cols-3 gap-2">
             {profile.top_cards.map(card => (
               <div
@@ -186,7 +186,7 @@ export default function ProfilePage() {
                   {{'Fire':'🔥','Water':'💧','Wind':'💨','Earth':'🌿','Thunder':'⚡','Light':'✨','Dark':'🌑'}[card.element] || '✦'}
                 </div>
                 <div className={`text-[9px] font-bold rarity-${card.rarity}`}>{card.rarity}</div>
-                <div className="text-[9px] text-gray-300 truncate">{card.name_jp}</div>
+                <div className="text-[9px] text-gray-300 truncate">{card.name}</div>
                 <div className="text-[9px] text-gray-500">{card.power.toLocaleString()}</div>
               </div>
             ))}
@@ -197,7 +197,7 @@ export default function ProfilePage() {
       {/* Recent achievements */}
       {profile?.achievements.length > 0 && (
         <div className="rounded-2xl border border-white/10 p-4 bg-black/20">
-          <h3 className="text-sm font-bold text-gray-300 mb-3">最近のアチーブメント</h3>
+          <h3 className="text-sm font-bold text-gray-300 mb-3">Recent Achievements</h3>
           <div className="space-y-2">
             {profile.achievements.slice(0, 5).map(a => (
               <div key={a.id} className="flex items-center gap-3 rounded-xl bg-black/30 p-2.5">
@@ -207,7 +207,7 @@ export default function ProfilePage() {
                   <div className="text-[10px] text-gray-500">{a.description}</div>
                 </div>
                 <div className="text-[10px] text-gray-500">
-                  {new Date(a.completed_at).toLocaleDateString('ja-JP')}
+                  {new Date(a.completed_at).toLocaleDateString('en-US')}
                 </div>
               </div>
             ))}
@@ -217,19 +217,19 @@ export default function ProfilePage() {
 
       {/* Account info */}
       <div className="rounded-2xl border border-white/10 p-4 bg-black/20">
-        <h3 className="text-sm font-bold text-gray-300 mb-3">アカウント情報</h3>
+        <h3 className="text-sm font-bold text-gray-300 mb-3">Account Info</h3>
         <div className="space-y-2 text-sm">
           <div className="flex justify-between">
-            <span className="text-gray-400">メール</span>
+            <span className="text-gray-400">Email</span>
             <span className="text-white">{user?.email}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-400">登録日</span>
-            <span className="text-white">{user?.created_at ? new Date(user.created_at).toLocaleDateString('ja-JP') : '-'}</span>
+            <span className="text-gray-400">Registered</span>
+            <span className="text-white">{user?.created_at ? new Date(user.created_at).toLocaleDateString('en-US') : '-'}</span>
           </div>
           <div className="flex justify-between">
-            <span className="text-gray-400">最終ログイン</span>
-            <span className="text-white">{user?.last_login ? new Date(user.last_login).toLocaleString('ja-JP') : '-'}</span>
+            <span className="text-gray-400">Last Login</span>
+            <span className="text-white">{user?.last_login ? new Date(user.last_login).toLocaleString('en-US') : '-'}</span>
           </div>
         </div>
       </div>

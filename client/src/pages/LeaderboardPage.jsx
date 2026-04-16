@@ -5,10 +5,10 @@ import { useStore } from '../hooks/useStore';
 import toast from 'react-hot-toast';
 
 const CATEGORY_LABELS = {
-  power: { label: '戦力', icon: '⚔', sub: 'Collection Power' },
-  pulls: { label: '引き数', icon: '🎰', sub: 'Total Pulls' },
-  level: { label: 'レベル', icon: '⭐', sub: 'Level' },
-  cards: { label: 'カード数', icon: '🃏', sub: 'Unique Cards' },
+  power: { label: 'Power', icon: '⚔', sub: 'Collection Power' },
+  pulls: { label: 'Pulls', icon: '🎰', sub: 'Total Pulls' },
+  level: { label: 'Level', icon: '⭐', sub: 'Level' },
+  cards: { label: 'Cards', icon: '🃏', sub: 'Unique Cards' },
 };
 
 const RANK_ICONS = ['🥇', '🥈', '🥉'];
@@ -32,7 +32,7 @@ export default function LeaderboardPage() {
       const res = await api.get('/leaderboard', { params: { category } });
       setData(res.data);
     } catch (err) {
-      toast.error('ランキングの取得に失敗しました');
+      toast.error('Failed to load leaderboard');
     } finally {
       setLoading(false);
     }
@@ -51,7 +51,7 @@ export default function LeaderboardPage() {
       case 'power': return player.collection_power?.toLocaleString() || '0';
       case 'pulls': return player.total_pulls?.toLocaleString() || '0';
       case 'level': return `Lv.${player.level || 1}`;
-      case 'cards': return `${player.unique_cards || 0} 種`;
+      case 'cards': return `${player.unique_cards || 0} Cards`;
       default: return '0';
     }
   };
@@ -60,7 +60,7 @@ export default function LeaderboardPage() {
     <div className="space-y-4">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-3xl font-black gradient-text-gold">ランキング</h1>
+        <h1 className="text-3xl font-black gradient-text-gold">Leaderboard</h1>
         <p className="text-gray-400 text-sm">Leaderboard</p>
       </div>
 
@@ -70,10 +70,10 @@ export default function LeaderboardPage() {
           style={{ background: 'linear-gradient(135deg, #78350f33, #92400e11)' }}>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-gray-400">あなたの順位</p>
+              <p className="text-xs text-gray-400">Your Rank</p>
               <div className="flex items-center gap-2">
                 <span className="text-3xl font-black text-yellow-400">#{data.myRank}</span>
-                <span className="text-sm text-gray-400">/ 全プレイヤー</span>
+                <span className="text-sm text-gray-400">/ All Players</span>
               </div>
             </div>
             <div className="text-right">
@@ -173,8 +173,8 @@ export default function LeaderboardPage() {
       ) : (
         <div className="rounded-2xl border border-white/10 overflow-hidden">
           <div className="bg-black/40 px-4 py-2 border-b border-white/10 flex text-xs text-gray-400 font-bold">
-            <div className="w-10">順位</div>
-            <div className="flex-1">プレイヤー</div>
+            <div className="w-10">Rank</div>
+            <div className="flex-1">Player</div>
             <div className="w-24 text-right">{CATEGORY_LABELS[category].label}</div>
           </div>
 
@@ -255,7 +255,7 @@ export default function LeaderboardPage() {
                 <div>
                   <h3 className="font-black text-white text-lg">{profileData.user.display_name}</h3>
                   <div className="text-sm text-purple-300">{profileData.user.player_rank}</div>
-                  <div className="text-xs text-gray-400">Lv.{profileData.user.level} • {profileData.user.unique_cards} カード</div>
+                  <div className="text-xs text-gray-400">Lv.{profileData.user.level} • {profileData.user.unique_cards} Cards</div>
                 </div>
               </div>
             </div>
@@ -263,9 +263,9 @@ export default function LeaderboardPage() {
             {/* Stats */}
             <div className="grid grid-cols-3 gap-3 p-4 border-b border-white/10">
               {[
-                { label: '戦力', value: profileData.user.collection_power?.toLocaleString() },
-                { label: '総引き数', value: profileData.user.total_pulls?.toLocaleString() },
-                { label: '連続ログイン', value: profileData.user.login_streak + '日' },
+                { label: 'Power', value: profileData.user.collection_power?.toLocaleString() },
+                { label: 'Total Pulls', value: profileData.user.total_pulls?.toLocaleString() },
+                { label: 'Login Streak', value: profileData.user.login_streak + ' days' },
               ].map(s => (
                 <div key={s.label} className="bg-black/30 rounded-xl p-3 text-center">
                   <div className="font-black text-white text-sm">{s.value}</div>
@@ -276,7 +276,7 @@ export default function LeaderboardPage() {
 
             {/* Rarity breakdown */}
             <div className="p-4 border-b border-white/10">
-              <p className="text-xs text-gray-400 mb-2">レアリティ所持数</p>
+              <p className="text-xs text-gray-400 mb-2">Rarity Holdings</p>
               <div className="flex gap-2">
                 {profileData.rarity_breakdown.map(r => (
                   <div key={r.rarity} className={`flex-1 text-center bg-black/30 rounded-lg p-2`}>
@@ -290,7 +290,7 @@ export default function LeaderboardPage() {
             {/* Achievements */}
             {profileData.achievements.length > 0 && (
               <div className="p-4">
-                <p className="text-xs text-gray-400 mb-2">最近のアチーブメント</p>
+                <p className="text-xs text-gray-400 mb-2">Recent Achievements</p>
                 <div className="flex flex-wrap gap-1.5">
                   {profileData.achievements.slice(0, 8).map(a => (
                     <div key={a.id} className="flex items-center gap-1 bg-black/30 rounded-full px-2 py-1 text-[10px] border border-white/10" title={a.description}>

@@ -32,7 +32,7 @@ export default function GachaPage() {
       setBanners(res.data);
       if (res.data.length > 0) setSelectedBanner(res.data[0]);
     } catch (err) {
-      toast.error('バナーの取得に失敗しました');
+      toast.error('Failed to load banners');
     }
   };
 
@@ -58,7 +58,7 @@ export default function GachaPage() {
     const icon = selectedBanner.currency_type === 'gems' ? '💎' : '🔮';
 
     if (!currency || currency < cost) {
-      toast.error(`${icon} が足りません！ (必要: ${cost})`);
+      toast.error(`Not enough ${icon}! (Required: ${cost})`);
       return;
     }
 
@@ -93,14 +93,14 @@ export default function GachaPage() {
       // Check for achievements
       if (res.data.achievements?.length > 0) {
         for (const ach of res.data.achievements) {
-          toast(`🏆 アチーブメント解除: ${ach.name}! +${ach.reward_gems} 💎`, { duration: 4000 });
+          toast(`🏆 Achievement Unlocked: ${ach.name}! +${ach.reward_gems} 💎`, { duration: 4000 });
         }
       }
 
       fetchStats();
       fetchBanners();
     } catch (err) {
-      toast.error(err.response?.data?.error || 'ガチャに失敗しました');
+      toast.error(err.response?.data?.error || 'Gacha pull failed');
     } finally {
       setPulling(false);
     }
@@ -130,7 +130,7 @@ export default function GachaPage() {
     <div className="space-y-6">
       {/* Page header */}
       <div className="text-center">
-        <h1 className="text-3xl font-black gradient-text-gold">ガチャ</h1>
+        <h1 className="text-3xl font-black gradient-text-gold">Gacha</h1>
         <p className="text-gray-400 text-sm">Gacha Summon</p>
       </div>
 
@@ -150,7 +150,7 @@ export default function GachaPage() {
             } : { background: 'rgba(0,0,0,0.3)' }}
           >
             {banner.banner_type === 'limited' && <span className="mr-1">⚡</span>}
-            {banner.name_jp}
+            {banner.name}
           </button>
         ))}
       </div>
@@ -180,7 +180,7 @@ export default function GachaPage() {
                   {selectedBanner.banner_type === 'beginner' && (
                     <span className="text-xs bg-green-600 text-white px-2 py-0.5 rounded-full font-bold mb-2 inline-block">BEGINNER</span>
                   )}
-                  <h2 className="text-xl font-black text-white">{selectedBanner.name_jp}</h2>
+                  <h2 className="text-xl font-black text-white">{selectedBanner.name}</h2>
                   <p className="text-sm text-gray-300">{selectedBanner.name}</p>
                   <p className="text-xs text-gray-400 mt-1">{selectedBanner.description}</p>
                 </div>
@@ -195,7 +195,7 @@ export default function GachaPage() {
           {/* Rate up cards */}
           {selectedBanner.rate_up_cards?.length > 0 && (
             <div className="px-4 py-3 border-t border-white/10">
-              <p className="text-xs text-gray-400 mb-2">⚡ ピックアップカード</p>
+              <p className="text-xs text-gray-400 mb-2">⚡ Rate-up Cards</p>
               <div className="flex gap-2 overflow-x-auto pb-1">
                 {selectedBanner.rate_up_cards.map(card => (
                   <CardDisplay key={card.id} card={card} size="sm" showDetails onClick={() => setSelectedCard(card)} />
@@ -207,7 +207,7 @@ export default function GachaPage() {
           {/* Pity info */}
           <div className="px-4 py-3 border-t border-white/10 bg-black/20">
             <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
-              <span>天井カウンター (Pity Counter)</span>
+              <span>Pity Counter</span>
               <span className="text-purple-300 font-bold">
                 {selectedBanner.pity?.pity_count || 0} / {selectedBanner.pity_hard}
               </span>
@@ -222,7 +222,7 @@ export default function GachaPage() {
               />
             </div>
             <p className="text-[10px] text-gray-500 mt-1">
-              ソフト天井: {selectedBanner.pity_soft}回 | ハード天井: {selectedBanner.pity_hard}回保証
+              Soft Pity: {selectedBanner.pity_soft} pulls | Hard Pity: {selectedBanner.pity_hard} pulls guaranteed
             </p>
           </div>
 
@@ -238,12 +238,12 @@ export default function GachaPage() {
               {pulling ? (
                 <span className="flex items-center justify-center gap-2">
                   <span className="spinner w-5 h-5" />
-                  引き中...
+                  Pulling...
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
                   <span>🎴</span>
-                  1回引く
+                  Pull x1
                   <span className="text-sm font-normal opacity-70">
                     ({selectedBanner.cost_single} {selectedBanner.currency_type === 'gems' ? '💎' : '🔮'})
                   </span>
@@ -261,16 +261,16 @@ export default function GachaPage() {
               {pulling ? (
                 <span className="flex items-center justify-center gap-2">
                   <span className="spinner w-5 h-5" />
-                  引き中...
+                  Pulling...
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
                   <span>🎰</span>
-                  10連引く
+                  Pull x10
                   <span className="text-sm font-normal opacity-70">
                     ({selectedBanner.cost_ten} {selectedBanner.currency_type === 'gems' ? '💎' : '🔮'})
                   </span>
-                  <span className="ml-1 text-xs bg-red-600 px-1.5 py-0.5 rounded-full">SR保証!</span>
+                  <span className="ml-1 text-xs bg-red-600 px-1.5 py-0.5 rounded-full">SR Guaranteed!</span>
                 </span>
               )}
             </button>
@@ -278,7 +278,7 @@ export default function GachaPage() {
 
           {/* Rates table */}
           <div className="px-4 py-3 border-t border-white/10 bg-black/20">
-            <p className="text-xs text-gray-400 mb-2">📊 排出率 (Rates)</p>
+            <p className="text-xs text-gray-400 mb-2">📊 Rates</p>
             <div className="grid grid-cols-5 gap-1">
               {[
                 { rarity: 'UR', rate: '3%', color: 'text-yellow-400' },
@@ -300,15 +300,15 @@ export default function GachaPage() {
       {/* My stats */}
       {stats && stats.total_pulls > 0 && (
         <div className="rounded-xl border border-white/10 p-4 bg-black/20">
-          <h3 className="text-sm font-bold text-gray-400 mb-3">📊 あなたの統計</h3>
+          <h3 className="text-sm font-bold text-gray-400 mb-3">📊 My Stats</h3>
           <div className="grid grid-cols-2 gap-3 text-center">
             <div className="bg-black/30 rounded-lg p-2">
               <div className="text-lg font-black text-white">{stats.total_pulls}</div>
-              <div className="text-[10px] text-gray-400">総引き数</div>
+              <div className="text-[10px] text-gray-400">Total Pulls</div>
             </div>
             <div className="bg-black/30 rounded-lg p-2">
               <div className="text-lg font-black text-purple-400">{stats.luck_rates?.ssr_rate || 0}%</div>
-              <div className="text-[10px] text-gray-400">SSR排出率</div>
+              <div className="text-[10px] text-gray-400">SSR Rate</div>
             </div>
           </div>
         </div>
@@ -319,13 +319,13 @@ export default function GachaPage() {
         onClick={() => { setShowHistory(!showHistory); if (!showHistory) fetchHistory(); }}
         className="w-full py-3 rounded-xl border border-white/10 text-gray-400 text-sm hover:border-purple-600/40 hover:text-white transition-colors"
       >
-        📜 引き履歴を見る
+        📜 Pull History
       </button>
 
       {showHistory && history.length > 0 && (
         <div className="rounded-xl border border-white/10 bg-black/20 overflow-hidden">
           <div className="p-3 border-b border-white/10">
-            <h3 className="text-sm font-bold text-gray-300">最近の引き履歴</h3>
+            <h3 className="text-sm font-bold text-gray-300">Recent Pull History</h3>
           </div>
           <div className="max-h-64 overflow-y-auto">
             {history.map(h => (
@@ -335,11 +335,11 @@ export default function GachaPage() {
                   {h.rarity}
                 </div>
                 <div className="flex-1">
-                  <div className="text-sm text-white">{h.name_jp}</div>
+                  <div className="text-sm text-white">{h.name}</div>
                   <div className="text-[10px] text-gray-500">{h.banner_name}</div>
                 </div>
                 <div className="text-[10px] text-gray-500">
-                  {new Date(h.timestamp).toLocaleDateString('ja-JP')}
+                  {new Date(h.timestamp).toLocaleDateString('en-US')}
                 </div>
               </div>
             ))}
@@ -393,9 +393,9 @@ export default function GachaPage() {
                 highestRarity?.rarity === 'UR' ? 'gradient-text-gold' :
                 highestRarity?.rarity === 'SSR' ? 'gradient-text-purple' : 'text-white'
               }`}>
-                {highestRarity?.rarity === 'UR' ? '超激レア！！！' :
-                 highestRarity?.rarity === 'SSR' ? 'SSR排出！！' :
-                 highestRarity?.rarity === 'SR' ? 'SR排出！' : 'ガチャ結果'}
+                {highestRarity?.rarity === 'UR' ? 'Ultra Rare!!!' :
+                 highestRarity?.rarity === 'SSR' ? 'SSR Obtained!!' :
+                 highestRarity?.rarity === 'SR' ? 'SR Obtained!' : 'Results'}
               </h2>
             </div>
 
@@ -416,7 +416,7 @@ export default function GachaPage() {
                         showDetails
                       />
                       {card.pity_triggered && (
-                        <div className="text-[9px] text-center text-yellow-400 mt-0.5">天井!</div>
+                        <div className="text-[9px] text-center text-yellow-400 mt-0.5">Pity!</div>
                       )}
                     </motion.div>
                   )}
@@ -455,7 +455,7 @@ export default function GachaPage() {
                 className="relative z-10 px-8 py-3 rounded-xl font-black text-white"
                 style={{ background: 'linear-gradient(135deg, #4f46e5, #7c3aed)' }}
               >
-                閉じる
+                Close
               </motion.button>
             )}
           </motion.div>

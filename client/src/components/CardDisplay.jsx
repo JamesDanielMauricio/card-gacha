@@ -72,7 +72,7 @@ export default function CardDisplay({ card, size = 'md', showDetails = false, ow
 
         {/* Name */}
         <div className={`text-[10px] font-bold ${colors.text} leading-tight`} style={{ fontSize: size === 'sm' ? '8px' : '10px' }}>
-          {card.name_jp || card.name}
+          {card.name}
         </div>
 
         {showDetails && (
@@ -141,7 +141,7 @@ export function CardDetailModal({ card, onClose }) {
           </div>
 
           {/* Name */}
-          <h2 className={`text-xl font-black mb-0.5 ${colors.text}`}>{card.name_jp}</h2>
+          <h2 className={`text-xl font-black mb-0.5 ${colors.text}`}>{card.name}</h2>
           <p className="text-sm text-gray-400 mb-3">{card.name}</p>
 
           {/* Stats */}
@@ -160,7 +160,7 @@ export function CardDetailModal({ card, onClose }) {
 
           {/* Total power */}
           <div className="bg-black/30 rounded-lg p-2 mb-3 flex justify-between">
-            <span className="text-gray-400 text-sm">総戦力 / Total Power</span>
+            <span className="text-gray-400 text-sm">Total Power</span>
             <span className={`font-black ${colors.text}`}>{card.power.toLocaleString()}</span>
           </div>
 

@@ -29,7 +29,7 @@ export default function MissionsPage() {
       setAchievements(aRes.data);
       setLoginCalendar(cRes.data);
     } catch (err) {
-      toast.error('データの取得に失敗しました');
+      toast.error('Failed to load data');
     } finally {
       setLoading(false);
     }
@@ -40,12 +40,12 @@ export default function MissionsPage() {
     try {
       const res = await api.post(`/user/missions/${missionId}/complete`);
       if (res.data.completed) {
-        toast.success('ミッション完了！報酬を受け取りました！', { icon: '🎉' });
+        toast.success('Mission complete! Reward claimed!', { icon: '🎉' });
         fetchAll();
         refreshUser();
       }
     } catch (err) {
-      toast.error(err.response?.data?.error || 'エラーが発生しました');
+      toast.error(err.response?.data?.error || 'An error occurred');
     } finally {
       setClaiming(null);
     }
@@ -59,16 +59,16 @@ export default function MissionsPage() {
     <div className="space-y-4">
       {/* Header */}
       <div className="text-center">
-        <h1 className="text-3xl font-black text-white">ミッション</h1>
+        <h1 className="text-3xl font-black text-white">Missions</h1>
         <p className="text-gray-400 text-sm">Missions & Achievements</p>
       </div>
 
       {/* Tab */}
       <div className="flex rounded-xl overflow-hidden border border-purple-800/40">
         {[
-          { key: 'daily', label: 'デイリー', icon: '📋' },
-          { key: 'achievements', label: 'アチーブメント', icon: '🏆' },
-          { key: 'calendar', label: 'カレンダー', icon: '📅' },
+          { key: 'daily', label: 'Daily', icon: '📋' },
+          { key: 'achievements', label: 'Achievements', icon: '🏆' },
+          { key: 'calendar', label: 'Calendar', icon: '📅' },
         ].map(t => (
           <button
             key={t.key}
@@ -93,9 +93,9 @@ export default function MissionsPage() {
           {tab === 'daily' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm text-gray-400">今日のミッション</h2>
+                <h2 className="text-sm text-gray-400">Today's Missions</h2>
                 <span className="text-xs font-bold text-purple-300">
-                  {completedMissions}/{totalMissions} 完了
+                  {completedMissions}/{totalMissions} Completed
                 </span>
               </div>
 
@@ -139,7 +139,7 @@ export default function MissionsPage() {
                       {!m.completed && m.requirement_value > 1 && (
                         <div className="mt-1.5">
                           <div className="flex justify-between text-[10px] text-gray-500 mb-0.5">
-                            <span>進捗</span>
+                            <span>Progress</span>
                             <span>{m.current_value}/{m.requirement_value}</span>
                           </div>
                           <div className="h-1 bg-black/40 rounded-full overflow-hidden">
@@ -172,7 +172,7 @@ export default function MissionsPage() {
                         disabled={claiming === m.id}
                         className="flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 transition-colors"
                       >
-                        受け取る
+                        Claim
                       </button>
                     )}
                   </div>
@@ -185,9 +185,9 @@ export default function MissionsPage() {
           {tab === 'achievements' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm text-gray-400">アチーブメント</h2>
+                <h2 className="text-sm text-gray-400">Achievements</h2>
                 <span className="text-xs font-bold text-purple-300">
-                  {earnedAchievements}/{achievements.length} 獲得
+                  {earnedAchievements}/{achievements.length} Earned
                 </span>
               </div>
 
@@ -201,7 +201,7 @@ export default function MissionsPage() {
                   silver: 'from-gray-700 to-gray-800',
                   bronze: 'from-orange-900 to-amber-950',
                 };
-                const tierLabels = { legendary: '伝説', gold: '金', silver: '銀', bronze: '銅' };
+                const tierLabels = { legendary: 'Legendary', gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
 
                 return (
                   <div key={tier}>
@@ -224,7 +224,7 @@ export default function MissionsPage() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="font-bold text-sm text-white">{a.name}</div>
-                            <div className="text-[10px] text-gray-400">{a.name_jp}</div>
+                            <div className="text-[10px] text-gray-400">{a.description}</div>
                             <div className="text-[10px] text-gray-500">{a.description}</div>
                           </div>
                           <div className="flex-shrink-0 text-right">
@@ -232,11 +232,11 @@ export default function MissionsPage() {
                               <div className="text-xs text-yellow-400">+{a.reward_gems} 💎</div>
                             )}
                             {a.reward_title && (
-                              <div className="text-[10px] text-purple-400">称号: {a.reward_title}</div>
+                              <div className="text-[10px] text-purple-400">Title: {a.reward_title}</div>
                             )}
                             {a.earned && (
                               <div className="text-[10px] text-green-400 mt-1">
-                                {new Date(a.completed_at).toLocaleDateString('ja-JP')}
+                                {new Date(a.completed_at).toLocaleDateString('en-US')}
                               </div>
                             )}
                           </div>
@@ -254,12 +254,12 @@ export default function MissionsPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-bold text-white">ログインカレンダー</h2>
-                  <p className="text-xs text-gray-400">毎日ログインして報酬をゲット！</p>
+                  <h2 className="font-bold text-white">Login Calendar</h2>
+                  <p className="text-xs text-gray-400">Log in daily to earn rewards!</p>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-black text-orange-400">{loginCalendar.streak}日</div>
-                  <div className="text-xs text-gray-400">連続ログイン</div>
+                  <div className="text-2xl font-black text-orange-400">{loginCalendar.streak} days</div>
+                  <div className="text-xs text-gray-400">Login Streak</div>
                 </div>
               </div>
 
@@ -299,7 +299,7 @@ export default function MissionsPage() {
                         <div className="text-green-400 text-xs mt-1">✓</div>
                       )}
                       {isCurrent && (
-                        <div className="text-yellow-400 text-[9px] mt-1 font-bold">今日!</div>
+                        <div className="text-yellow-400 text-[9px] mt-1 font-bold">Today!</div>
                       )}
                     </motion.div>
                   );
@@ -308,10 +308,10 @@ export default function MissionsPage() {
 
               <div className="rounded-xl border border-purple-800/40 p-4 bg-black/20">
                 <p className="text-sm text-gray-300">
-                  <span className="text-orange-400 font-bold">🔥 {loginCalendar.streak}日連続ログイン中！</span>
+                  <span className="text-orange-400 font-bold">🔥 {loginCalendar.streak} day login streak!</span>
                 </p>
                 <p className="text-xs text-gray-500 mt-1">
-                  毎日ログインすると翌日の報酬が解放されます。連続ログインが途切れるとリセットされます。
+                  Log in every day to unlock the next day's rewards. Streak resets if you miss a day.
                 </p>
               </div>
             </div>

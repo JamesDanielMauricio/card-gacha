@@ -41,8 +41,8 @@ export default function HomePage() {
           style={{ background: 'radial-gradient(circle at 80% 50%, #a855f7, transparent 60%)' }} />
 
         <div className="relative z-10">
-          <p className="text-purple-300 text-sm mb-1">おかえりなさい</p>
-          <h1 className="text-2xl font-black text-white">{user?.display_name} <span className="text-purple-400">様</span></h1>
+          <p className="text-purple-300 text-sm mb-1">Welcome back</p>
+          <h1 className="text-2xl font-black text-white">{user?.display_name}</h1>
           <div className="flex items-center gap-4 mt-3">
             <div className="text-sm text-gray-300">
               Lv.<span className="font-black text-white text-xl">{user?.level}</span>
@@ -69,9 +69,9 @@ export default function HomePage() {
       {/* Stats row */}
       <div className="grid grid-cols-3 gap-3">
         {[
-          { icon: '⚔', label: '戦力', labelEn: 'Power', value: (user?.collection_power || 0).toLocaleString(), color: 'from-red-900 to-rose-900', border: 'border-red-700/30' },
-          { icon: '🎴', label: '引いた数', labelEn: 'Total Pulls', value: (user?.total_pulls || 0).toLocaleString(), color: 'from-purple-900 to-violet-900', border: 'border-purple-700/30' },
-          { icon: '🔥', label: 'ログイン', labelEn: 'Login Streak', value: (user?.login_streak || 0) + '日', color: 'from-orange-900 to-amber-900', border: 'border-orange-700/30' },
+          { icon: '⚔', label: 'Power', value: (user?.collection_power || 0).toLocaleString(), color: 'from-red-900 to-rose-900', border: 'border-red-700/30' },
+          { icon: '🎴', label: 'Total Pulls', value: (user?.total_pulls || 0).toLocaleString(), color: 'from-purple-900 to-violet-900', border: 'border-purple-700/30' },
+          { icon: '🔥', label: 'Login Streak', value: (user?.login_streak || 0) + ' days', color: 'from-orange-900 to-amber-900', border: 'border-orange-700/30' },
         ].map(stat => (
           <motion.div
             key={stat.label}
@@ -89,7 +89,7 @@ export default function HomePage() {
       {/* Quick actions */}
       <div>
         <h2 className="text-sm font-bold text-gray-400 mb-3 flex items-center gap-2">
-          <span>⚡</span> クイックアクション
+          <span>⚡</span> Quick Actions
         </h2>
         <div className="grid grid-cols-2 gap-3">
           <Link to="/gacha">
@@ -100,8 +100,8 @@ export default function HomePage() {
               style={{ background: 'linear-gradient(135deg, #2d1b69, #4c1d95)' }}
             >
               <div className="text-3xl mb-2">🎰</div>
-              <div className="font-black text-white">ガチャを引く</div>
-              <div className="text-xs text-purple-300">Pull Now</div>
+              <div className="font-black text-white">Pull Gacha</div>
+              <div className="text-xs text-purple-300">Summon Now</div>
             </motion.div>
           </Link>
           <Link to="/shop">
@@ -112,7 +112,7 @@ export default function HomePage() {
               style={{ background: 'linear-gradient(135deg, #78350f, #92400e)' }}
             >
               <div className="text-3xl mb-2">💎</div>
-              <div className="font-black text-white">ショップ</div>
+              <div className="font-black text-white">Shop</div>
               <div className="text-xs text-yellow-300">Gem Shop</div>
             </motion.div>
           </Link>
@@ -123,8 +123,8 @@ export default function HomePage() {
       {loginCalendar && (
         <div className="rounded-2xl border border-purple-800/40 p-4" style={{ background: 'rgba(26, 15, 46, 0.8)' }}>
           <h2 className="text-sm font-bold text-gray-300 mb-3 flex items-center gap-2">
-            <span>📅</span> ログインカレンダー
-            <span className="ml-auto text-purple-400">{loginCalendar.streak}日連続</span>
+            <span>📅</span> Login Calendar
+            <span className="ml-auto text-purple-400">{loginCalendar.streak} day streak</span>
           </h2>
 
           <div className="grid grid-cols-7 gap-1">
@@ -171,9 +171,9 @@ export default function HomePage() {
         <div className="rounded-2xl border border-purple-800/40 p-4" style={{ background: 'rgba(26, 15, 46, 0.8)' }}>
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-sm font-bold text-gray-300 flex items-center gap-2">
-              <span>📋</span> デイリーミッション
+              <span>📋</span> Daily Missions
             </h2>
-            <Link to="/missions" className="text-xs text-purple-400 hover:text-purple-300">全て見る →</Link>
+            <Link to="/missions" className="text-xs text-purple-400 hover:text-purple-300">View All →</Link>
           </div>
 
           <div className="space-y-2">
@@ -199,12 +199,12 @@ export default function HomePage() {
       <div className="rounded-2xl overflow-hidden border border-purple-800/40 p-4 text-center"
         style={{ background: 'linear-gradient(135deg, #2d1b69, #1e1b4b)' }}>
         <div className="text-4xl mb-2">🐉</div>
-        <h3 className="font-black text-white">天龍降臨バナー開催中！</h3>
+        <h3 className="font-black text-white">Celestial Dragon Banner Live!</h3>
         <p className="text-xs text-purple-300 mb-3">Celestial Dragon Emperor × 3 rate-up!</p>
         <Link to="/gacha">
           <button className="px-6 py-2 rounded-xl font-bold text-white text-sm"
             style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}>
-            今すぐ引く！
+            Pull Now!
           </button>
         </Link>
       </div>
